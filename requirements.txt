@@ -1,0 +1,7 @@
+torch>=1.13.1
+torchvision>=0.14.1
+numpy>=1.23.1,<2
+opencv-python-headless>=4.8,<4.12
+PyYAML>=6
+pyiqa>=0.1.13,<0.1.15
+tensorboard

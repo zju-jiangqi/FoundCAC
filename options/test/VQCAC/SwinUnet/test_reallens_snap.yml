@@ -1,0 +1,28 @@
+name: FoundCAC_RealLens
+model_type: UniCACVQModel
+scale: 1
+num_gpu: 1
+manual_seed: 42
+
+datasets:
+  test_0:
+    name: inputs
+    type: SingleImageDataset
+    dataroot_lq: inputs
+    io_backend:
+      type: disk
+
+network_g:
+  type: UniCAC_VQ_gtpsfmap
+  psf_source: rgb
+  codebook_params:
+    - [32, 1024, 512]
+
+path:
+  pretrain_network_g: weights/net_g_stage2.pth
+  param_key_g: params
+  results_root: ~
+
+val:
+  save_img: true
+  suffix: ~

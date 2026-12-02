@@ -1,0 +1,68 @@
+name: FoundCAC_stage2
+model_type: UniCACVQModel
+scale: 1
+num_gpu: 2
+manual_seed: 42
+
+datasets:
+  train:
+    name: OmniLens2
+    type: PairedImageDataset_psfabd_readcsv
+    dataroot_lq: datasets/OmniLens2/train/ab
+    dataroot_gt: datasets/OmniLens2/train/gt
+    dataroot_label: datasets/OmniLens2/train/label
+    dataroot_abd: datasets/OmniLens2/train/psf_sfr
+    csv_path: datasets/OmniLens2/train/meta_info.csv
+    gt_size: 256
+    use_flip: true
+    use_rot: true
+    num_worker_per_gpu: 8
+    batch_size_per_gpu: 8
+    dataset_enlarge_ratio: 1
+    prefetch_mode: ~
+
+network_g:
+  type: UniCAC_VQ_gtpsfmap
+  codebook_params:
+    - [32, 1024, 512]
+  LQ_stage: true
+  psf_source: rgb
+  frozen_module_keywords: [quantize_group, after_quant_group]
+
+network_hq:
+  type: UniCAC_VQ_gtpsfmap_stage2
+  codebook_params:
+    - [32, 1024, 512]
+
+path:
+  pretrain_network_hq: experiments/FoundCAC_stage1/models/net_g_latest.pth
+  ignore_resume_networks: [network_hq]
+  pretrain_network_g: ~
+  experiments_root: ~
+  resume_state: ~
+
+train:
+  optim_g:
+    type: Adam
+    lr: 0.0002
+    weight_decay: 0
+    betas: [0.9, 0.99]
+  scheduler:
+    type: TrueCosineAnnealingLR
+    T_max: 200000
+    eta_min: 0.000001
+  total_iter: 210600
+  warmup_iter: -1
+  pixel_opt:
+    type: L1Loss
+    loss_weight: 1.0
+  perceptual_opt:
+    type: LPIPSLoss
+    loss_weight: 1.0
+  codebook_opt:
+    loss_weight: 1.0
+
+logger:
+  print_freq: 100
+  save_checkpoint_freq: 40000
+  use_tb_logger: true

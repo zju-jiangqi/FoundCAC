@@ -1,0 +1,13 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+/.venv/
+/.env
+
+# Local data, checkpoints, and experiment outputs
+/datasets/
+/inputs/
+/weights/
+/experiments/
+/results/
+/tb_logger/
