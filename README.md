@@ -15,6 +15,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2511.17126"><img alt="Paper on arXiv" src="https://img.shields.io/badge/arXiv-2511.17126-b31b1b"></a>
+  <a href="https://huggingface.co/Residual/FoundCAC"><img alt="Stage 2 weights on Hugging Face" src="https://img.shields.io/badge/Weights-Stage%202-FFD21E"></a>
   <a href="https://huggingface.co/datasets/Strange97/OmniLens2"><img alt="OmniLens2 on Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-OmniLens2-FFD21E"></a>
   <a href="LICENSE"><img alt="Apache 2.0 license" src="https://img.shields.io/badge/License-Apache%202.0-2F6F9F"></a>
 </p>
@@ -67,9 +68,15 @@ python -m pip install -r requirements.txt
 
 ## Inference
 
-### 1. Prepare the checkpoint
+### 1. Download the checkpoint
 
-Place the Stage 2 checkpoint at `weights/net_g_stage2.pth`. To use a different path, set `path.pretrain_network_g`. If you are training from scratch, save the Stage 2 output `net_g_latest.pth` under the expected filename. [Training guide](#training) · [Inference configuration](options/test/VQCAC/SwinUnet/test_reallens_snap.yml)
+Download the Stage 2 checkpoint (311 MB) to `weights/net_g_stage2.pth` from the repository root. [Hugging Face model](https://huggingface.co/Residual/FoundCAC) · [Direct download](https://huggingface.co/Residual/FoundCAC/resolve/main/net_g_stage2.pth)
+
+```bash
+curl -fL --create-dirs -o weights/net_g_stage2.pth https://huggingface.co/Residual/FoundCAC/resolve/main/net_g_stage2.pth
+```
+
+In Windows PowerShell, use `curl.exe` in the command above. If you already have a Stage 2 checkpoint at another path, set `path.pretrain_network_g` in the inference configuration. [Inference configuration](options/test/VQCAC/SwinUnet/test_reallens_snap.yml)
 
 ### 2. Prepare input images
 
