@@ -5,21 +5,55 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2511.17126"><img alt="Paper on arXiv" src="https://img.shields.io/badge/arXiv-2511.17126-b31b1b"></a>
-  <a href="https://huggingface.co/datasets/Strange97/OmniLens2"><img alt="OmniLens2 dataset" src="https://img.shields.io/badge/Dataset-OmniLens2-FFD21E"></a>
-  <a href="LICENSE"><img alt="Apache 2.0 license" src="https://img.shields.io/badge/License-Apache%202.0-2F6F9F"></a>
+  Xiaolong Qian<sup>*</sup>, Qi Jiang<sup>*</sup>, Yao Gao, Lei Sun, Kailun Yang, Xian Wang,<br>
+  Zhonghua Yi, Wenyong Li, Ming-Hsuan Yang, Luc Van Gool, and Kaiwei Wang
 </p>
 
 <p align="center">
-  <a href="#installation">Installation</a> ·
-  <a href="#inference">Inference</a> ·
-  <a href="#training">Training</a> ·
-  <a href="#citation">Citation</a>
+  <strong>ICCP 2026</strong> · <sup>*</sup>Equal contribution
 </p>
 
-FoundCAC corrects optical aberrations from a single RGB image. It learns a discrete codebook of point spread function (PSF) features, then uses that codebook to guide restoration from RGB inputs.
+<p align="center">
+  <a href="https://arxiv.org/abs/2511.17126"><img alt="Paper on arXiv" src="https://img.shields.io/badge/arXiv-2511.17126-b31b1b"></a>
+  <a href="https://huggingface.co/datasets/Strange97/OmniLens2"><img alt="OmniLens2 on Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-OmniLens2-FFD21E"></a>
+  <a href="LICENSE"><img alt="Apache 2.0 license" src="https://img.shields.io/badge/License-Apache%202.0-2F6F9F"></a>
+</p>
 
-## Installation
+## Table of Contents
+
+- [Abstract](#abstract)
+- [Framework Overview](#framework-overview)
+- [Visual Comparisons](#visual-comparisons)
+- [Setup](#setup)
+- [Inference](#inference)
+- [Training](#training)
+- [Citation](#citation)
+
+## Abstract
+
+FoundCAC corrects optical aberrations from a single RGB image. It learns a discrete codebook from ground-truth point spread functions (PSFs), then trains a predictor to retrieve PSF features directly from degraded images. The paper studies how this prior helps restore images captured with unseen lenses and adapt the model to a specific lens with few examples. [Paper](https://arxiv.org/abs/2511.17126)
+
+## Framework Overview
+
+<p align="center">
+  <a href="https://arxiv.org/html/2511.17126v5#S3.F3">
+    <img width="900" alt="FoundCAC framework showing PSF codebook learning, blind RGB restoration, and target-specific adaptation" src="https://arxiv.org/html/2511.17126v5/framework_0407.png">
+  </a>
+</p>
+
+Stage 1 learns the PSF codebook using ground-truth PSFs. Stage 2 freezes the codebook and trains an RGB predictor for blind restoration. The paper also describes a third stage for adapting to a target lens. This repository provides training configurations for Stages 1 and 2 and an RGB inference configuration. [Figure 3](https://arxiv.org/html/2511.17126v5#S3.F3)
+
+## Visual Comparisons
+
+<p align="center">
+  <a href="https://arxiv.org/html/2511.17126v5#S4.F5">
+    <img width="900" alt="Visual comparison of correction methods on real images captured with Single-Lens-I" src="https://arxiv.org/html/2511.17126v5/target_adaptation.png">
+  </a>
+</p>
+
+The figure compares few-shot and full-shot adaptation on real images captured with Single-Lens-I. The paper also shows blind correction results on RealLens-Snap. [Adaptation comparison](https://arxiv.org/html/2511.17126v5#S4.F5) · [RealLens-Snap comparison](https://arxiv.org/html/2511.17126v5#S4.F4)
+
+## Setup
 
 Run the following commands from the repository root. For GPU runs, install a CUDA-enabled PyTorch build that matches your system. [PyTorch installation guide](https://pytorch.org/get-started/locally/)
 
@@ -31,9 +65,15 @@ python -m pip install -r requirements.txt
 
 ## Inference
 
-1. Place a Stage 2 checkpoint at `weights/net_g_stage2.pth`, or set `path.pretrain_network_g` to its location. You can produce this checkpoint by following the training steps below.
-2. Put your RGB images in `inputs/`, or set `datasets.test_0.dataroot_lq` to your image directory in the test configuration. [Inference configuration](options/test/VQCAC/SwinUnet/test_reallens_snap.yml)
-3. Run inference from the repository root.
+### 1. Prepare the checkpoint
+
+Place the Stage 2 checkpoint at `weights/net_g_stage2.pth`. To use a different path, set `path.pretrain_network_g`. If you are training from scratch, save the Stage 2 output `net_g_latest.pth` under the expected filename. [Training guide](#training) · [Inference configuration](options/test/VQCAC/SwinUnet/test_reallens_snap.yml)
+
+### 2. Prepare input images
+
+Put your RGB images in `inputs/` or set `datasets.test_0.dataroot_lq` to your image directory.
+
+### 3. Run inference
 
 ```bash
 python -m basicsr.test -opt options/test/VQCAC/SwinUnet/test_reallens_snap.yml
