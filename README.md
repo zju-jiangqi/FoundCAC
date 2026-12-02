@@ -22,8 +22,8 @@
 ## Table of Contents
 
 - [Abstract](#abstract)
+- [Visual Comparison](#visual-comparison)
 - [Framework Overview](#framework-overview)
-- [Visual Comparisons](#visual-comparisons)
 - [Setup](#setup)
 - [Inference](#inference)
 - [Training](#training)
@@ -32,6 +32,18 @@
 ## Abstract
 
 FoundCAC corrects optical aberrations from a single RGB image. It learns a discrete codebook from ground-truth point spread functions (PSFs), then trains a predictor to retrieve PSF features directly from degraded images. The paper studies how this prior helps restore images captured with unseen lenses and adapt the model to a specific lens with few examples. [Paper](https://arxiv.org/abs/2511.17126)
+
+## Visual Comparison
+
+<p align="center">
+  <a href="assets/fig4-reallens-snap.webp?raw=1">
+    <img width="900" alt="RealLens-Snap examples showing degraded inputs and blind lens aberration correction results from FoundCAC and competing methods" src="assets/fig4-reallens-snap.webp">
+  </a>
+</p>
+
+**RealLens-Snap.** Each row shows a real capture, the marked input crop, and the corresponding restorations. Click the image to view it at full resolution. [Fig. 4 in the paper](https://arxiv.org/html/2511.17126v5#S4.F4)
+
+See also the few-shot and full-shot adaptation comparison on Single-Lens-I. [Fig. 5 in the paper](https://arxiv.org/html/2511.17126v5#S4.F5)
 
 ## Framework Overview
 
@@ -42,16 +54,6 @@ FoundCAC corrects optical aberrations from a single RGB image. It learns a discr
 </p>
 
 Stage 1 learns the PSF codebook using ground-truth PSFs. Stage 2 freezes the codebook and trains an RGB predictor for blind restoration. The paper also describes a third stage for adapting to a target lens. This repository provides training configurations for Stages 1 and 2 and an RGB inference configuration. [Figure 3](https://arxiv.org/html/2511.17126v5#S3.F3)
-
-## Visual Comparisons
-
-<p align="center">
-  <a href="https://arxiv.org/html/2511.17126v5#S4.F5">
-    <img width="900" alt="Visual comparison of correction methods on real images captured with Single-Lens-I" src="https://arxiv.org/html/2511.17126v5/target_adaptation.png">
-  </a>
-</p>
-
-The figure compares few-shot and full-shot adaptation on real images captured with Single-Lens-I. The paper also shows blind correction results on RealLens-Snap. [Adaptation comparison](https://arxiv.org/html/2511.17126v5#S4.F5) · [RealLens-Snap comparison](https://arxiv.org/html/2511.17126v5#S4.F4)
 
 ## Setup
 
