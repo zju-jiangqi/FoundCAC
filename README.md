@@ -36,7 +36,7 @@ FoundCAC corrects optical aberrations from a single RGB image. It learns a discr
 ## Visual Comparison
 
 <p align="center">
-  <a href="assets/fig4-reallens-snap.webp?raw=1">
+  <a href="https://raw.githubusercontent.com/zju-jiangqi/FoundCAC/main/assets/fig4-reallens-snap.webp">
     <img width="900" alt="RealLens-Snap examples showing degraded inputs and blind lens aberration correction results from FoundCAC and competing methods" src="assets/fig4-reallens-snap.webp">
   </a>
 </p>
